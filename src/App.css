@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 1. AGREGAMOS EL PUNTO QUE FALTABA AQUÍ */
+.glass-panel {
+  @apply bg-slate-900/40 backdrop-blur-md border border-white/10 rounded-3xl shadow-2xl;
+}
+
+.input-field {
+  @apply w-full bg-slate-800/50 border border-slate-700 rounded-xl p-3 outline-none focus:border-blue-500 transition-all placeholder-gray-500;
+  /* 2. FORZAMOS EL COLOR DE TEXTO CON !IMPORTANT */
+  color: rgb(10, 10, 10) !important;
+}
+
+/* 3. ESTO ASEGURA QUE AL ESCRIBIR SIGA SIENDO BLANCO */
+.input-field:focus {
+  color: rgb(9, 9, 9) !important;
+}
+
+.option-card {
+  @apply flex items-center gap-4 p-4 rounded-xl border border-white/10 bg-white/5 cursor-pointer transition-all duration-200 hover:border-blue-500 hover:bg-white/10;
+}
+
+/* Animación para las vistas */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out forwards;
+}
+
+/* LIMPIEZA DE ESTILOS VIEJOS DE VITE */
+body {
+  margin: 0;
+  color: rgb(9, 9, 9); /* Texto base blanco */
+
+/* 1. ARREGLO PARA EL RECUADRO DE COMENTARIOS (Última pregunta) */
+textarea.input-field {
+  min-height: 150px; /* Le devolvemos su altura */
+  resize: vertical;  /* Permite al usuario estirarlo si lo desea */
+}
+
+/* 2. ARREGLO PARA LOS CHECKBOXES (Borrado de encuestas) */
+/* Esto asegura que los cuadritos de selección vuelvan a ser visibles y usables */
+/* Fuerza la aparición de los cuadros de selección en la tabla de Admin */
+input[type="checkbox"] {
+  -webkit-appearance: checkbox !important;
+  -moz-appearance: checkbox !important;
+  appearance: checkbox !important;
+  opacity: 1 !important;
+  position: relative !important;
+  visibility: visible !important;
+  width: 18px !important;
+  height: 18px !important;
+  margin-right: 8px !important;
+  cursor: pointer !important;
+}
+
+/* Estilo para el botón de borrar en el Admin */
+.btn-delete {
+  @apply bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg transition-all font-bold flex items-center gap-2;
+}
+/* Esto obliga a cualquier área de texto a ser grande y visible */
+textarea {
+  min-height: 150px !important;
+  display: block !important;
+  width: 100% !important;
+  color: white !important;
+  background-color: rgb(252, 253, 254) !important;
+}
+}
